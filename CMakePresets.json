@@ -1,0 +1,34 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "windows-x86",
+      "displayName": "Visual Studio 2022, Windows x86",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "Win32",
+      "binaryDir": "${sourceDir}/out/windows-x86",
+      "installDir": "${sourceDir}/out/sdk"
+    },
+    {
+      "name": "windows-x86-ninja",
+      "displayName": "Ninja, MSVC x86 developer environment",
+      "generator": "Ninja Multi-Config",
+      "architecture": {"value": "x86", "strategy": "external"},
+      "binaryDir": "${sourceDir}/out/windows-x86-ninja",
+      "installDir": "${sourceDir}/out/sdk",
+      "cacheVariables": {"CMAKE_C_COMPILER": "cl", "CMAKE_CXX_COMPILER": "cl"}
+    }
+  ],
+  "buildPresets": [
+    {"name": "debug", "configurePreset": "windows-x86", "configuration": "Debug", "jobs": 4},
+    {"name": "release", "configurePreset": "windows-x86", "configuration": "Release", "jobs": 4},
+    {"name": "ninja-debug", "configurePreset": "windows-x86-ninja", "configuration": "Debug"},
+    {"name": "ninja-release", "configurePreset": "windows-x86-ninja", "configuration": "Release"}
+  ],
+  "testPresets": [
+    {"name": "debug", "configurePreset": "windows-x86", "configuration": "Debug", "execution": {"jobs": 4}, "output": {"outputOnFailure": true}},
+    {"name": "release", "configurePreset": "windows-x86", "configuration": "Release", "execution": {"jobs": 4}, "output": {"outputOnFailure": true}},
+    {"name": "ninja-debug", "configurePreset": "windows-x86-ninja", "configuration": "Debug", "execution": {"jobs": 4}, "output": {"outputOnFailure": true}},
+    {"name": "ninja-release", "configurePreset": "windows-x86-ninja", "configuration": "Release", "execution": {"jobs": 4}, "output": {"outputOnFailure": true}}
+  ]
+}

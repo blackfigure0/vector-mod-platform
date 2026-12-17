@@ -1,0 +1,72 @@
+#include <vmod/abi/v1.h>
+
+_Static_assert(VMOD_CAP_FAST_LOADING == UINT64_C(2147483648), "fast loading capability");
+_Static_assert(VMOD_CAP_INPUT_BINDINGS == (UINT64_C(1) << 35), "input bindings capability");
+_Static_assert(VMOD_CAP_SCENE_OPACITY == (UINT64_C(1) << 36), "scene opacity capability");
+_Static_assert(VMOD_CAP_LOCAL_POSE == (UINT64_C(1) << 37), "local pose capability");
+_Static_assert(VMOD_CAP_SCENE_BEFORE_DRAW == (UINT64_C(1) << 38), "before draw capability");
+_Static_assert(VMOD_CAP_TRICK_ACCESS == (UINT64_C(1) << 47), "trick access capability");
+_Static_assert(VMOD_CAP_INFECTED_MODEL_PREPARE == (UINT64_C(1) << 48), "infected preparation capability");
+#include <stddef.h>
+
+_Static_assert(sizeof(vmod_event) == 24, "event layout");
+_Static_assert(offsetof(vmod_api, capabilities) == 8, "capabilities layout");
+_Static_assert(offsetof(vmod_api, context) == 16, "context layout");
+_Static_assert(offsetof(vmod_api, sample_input) == (sizeof(void*) == 4 ? 52 : 88), "ABI 1 base");
+_Static_assert(offsetof(vmod_api, set_player_model) == (sizeof(void*) == 4 ? 72 : 128), "SDK 0.1.1 ABI");
+_Static_assert(offsetof(vmod_api, get_game_profile) == (sizeof(void*) == 4 ? 76 : 136), "SDK 0.1.2 ABI");
+_Static_assert(offsetof(vmod_api, get_scene_frame) == (sizeof(void*) == 4 ? 84 : 152), "SDK 0.1.3 ABI");
+_Static_assert(offsetof(vmod_api, show_menu_page) == (sizeof(void*) == 4 ? 120 : 224), "SDK 0.1.4 ABI");
+_Static_assert(offsetof(vmod_api, draw_remote_actors) == (sizeof(void*) == 4 ? 144 : 272), "actor presentation ABI");
+_Static_assert(offsetof(vmod_api, set_local_aim) == (sizeof(void*) == 4 ? 148 : 280), "local aim ABI");
+_Static_assert(offsetof(vmod_api, draw_hunter_projectiles) == (sizeof(void*) == 4 ? 152 : 288), "projectile ABI");
+_Static_assert(offsetof(vmod_api, draw_styled_scene) == (sizeof(void*) == 4 ? 156 : 296), "styled scene ABI");
+_Static_assert(offsetof(vmod_api, show_styled_menu_page) == (sizeof(void*) == 4 ? 160 : 304), "styled menu ABI");
+_Static_assert(offsetof(vmod_api, set_hunter_effects) == (sizeof(void*) == 4 ? 172 : 328), "Hunter presentation ABI");
+_Static_assert(offsetof(vmod_api, set_tutorial_suppression) == (sizeof(void*) == 4 ? 176 : 336), "Tutorial suppression ABI");
+_Static_assert(offsetof(vmod_api, register_menu_art) == (sizeof(void*) == 4 ? 180 : 344), "Menu layout ABI");
+_Static_assert(offsetof(vmod_api, publish_input_bindings) == (sizeof(void*) == 4 ? 192 : 368), "Binding publication ABI");
+_Static_assert(offsetof(vmod_api, draw_remote_actors_with_opacity) == (sizeof(void*) == 4 ? 200 : 384), "Scene opacity ABI");
+_Static_assert(offsetof(vmod_api, set_local_pose) == (sizeof(void*) == 4 ? 208 : 400), "Local pose ABI");
+_Static_assert(VMOD_CAP_LOCAL_RUN_SPEED == (UINT64_C(1) << 34), "Run speed capability");
+_Static_assert(VMOD_CAP_INFECTED_OUTFIT == (UINT64_C(1) << 40), "Infected outfit capability");
+_Static_assert(offsetof(vmod_api, set_local_run_speed) == (sizeof(void*) == 4 ? 212 : 408), "Run speed ABI");
+_Static_assert(offsetof(vmod_api, get_scene_awards) == (sizeof(void*) == 4 ? 216 : 416), "Scene awards ABI");
+_Static_assert(offsetof(vmod_api, set_camera_view_percent) == (sizeof(void*) == 4 ? 220 : 424), "Camera view ABI");
+_Static_assert(offsetof(vmod_api, draw_remote_actors_with_opacities) == (sizeof(void*) == 4 ? 224 : 432), "Actor opacities ABI");
+_Static_assert(offsetof(vmod_api, draw_styled_scene_with_polygon_opacities) == (sizeof(void*) == 4 ? 228 : 440), "Polygon opacities ABI");
+_Static_assert(sizeof(vmod_polygon_opacity) == 12, "Polygon opacity layout");
+_Static_assert(offsetof(vmod_api, set_hunter_indicator_hidden) == (sizeof(void*) == 4 ? 232 : 448), "Hunter indicator ABI");
+_Static_assert(VMOD_CAP_TRICK_ACCESS == (UINT64_C(1) << 47), "Trick access capability");
+_Static_assert(offsetof(vmod_api, set_trick_access) == (sizeof(void*) == 4 ? 236 : 456), "Trick access ABI");
+_Static_assert(offsetof(vmod_api, get_simulation_entity) == (sizeof(void*) == 4 ? 240 : 464), "Simulation entity ABI");
+_Static_assert(offsetof(vmod_api, set_simulation_scene) == (sizeof(void*) == 4 ? 244 : 472), "Simulated scene ABI");
+_Static_assert(offsetof(vmod_api, get_simulation_runner) == (sizeof(void*) == 4 ? 248 : 480), "Simulation runners ABI");
+_Static_assert(offsetof(vmod_api, get_simulation_model_runner) == (sizeof(void*) == 4 ? 252 : 488), "Simulation model runner association ABI");
+_Static_assert(offsetof(vmod_api, get_simulation_model) == (sizeof(void*) == 4 ? 256 : 496), "Large simulation model ABI");
+_Static_assert(sizeof(vmod_api) == (sizeof(void*) == 4 ? 264 : 504), "API table with large simulated models");
+_Static_assert(sizeof(vmod_simulation_model) == 88, "Simulation model metadata layout");
+_Static_assert(sizeof(vmod_simulation_point) == 80, "Simulation model point layout");
+_Static_assert(VMOD_SCENE_POINTS == 128 && VMOD_SIMULATION_POINTS == 512, "Independent scene and simulation point bounds");
+_Static_assert(sizeof(vmod_simulation_pose) == (sizeof(void*) == 4 ? 24 : 40), "Simulation pose layout");
+_Static_assert(VMOD_SIMULATION_SCENE_V1_SIZE == (sizeof(void*) == 4 ? 200 : 208), "Historical simulation scene layout");
+_Static_assert(sizeof(vmod_simulation_scene) == (sizeof(void*) == 4 ? 264 : 288), "Simulation scene layout");
+_Static_assert(VMOD_SIMULATION_SCENE_EFFECTS_SIZE == (sizeof(void*) == 4 ? 232 : 256), "Simulation effects prefix");
+_Static_assert(sizeof(vmod_simulation_actor) == 24, "Simulation actor state layout");
+_Static_assert(VMOD_SIMULATION_SCENE_RUNNERS_SIZE == (sizeof(void*) == 4 ? 224 : 240), "Simulation runners prefix");
+_Static_assert(sizeof(vmod_simulation_effect) == 144, "Simulation effect layout");
+_Static_assert(sizeof(vmod_simulation_runner_pose) == 40, "Simulation runner pose layout");
+_Static_assert(sizeof(vmod_simulation_runner) == 32, "Simulation runner identity layout");
+_Static_assert(sizeof(vmod_simulation_entity) == 9944, "Simulation entity layout");
+_Static_assert(sizeof(vmod_hunter_effect) == 80, "Hunter effect layout");
+_Static_assert((VMOD_CAP_HUNTER_EFFECTS & 0x1ffffff) == 0, "Historical SDK capabilities remain reserved");
+_Static_assert(sizeof(vmod_population) == 120, "level population layout");
+_Static_assert(offsetof(vmod_scene_frame, points) == 240, "scene point layout");
+_Static_assert(sizeof(vmod_scene_frame) == 1808, "scene frame layout");
+_Static_assert(sizeof(vmod_scene_triangle) == 6 && sizeof(vmod_scene_capsule) == 16, "scene mesh layout");
+_Static_assert(sizeof(vmod_game_profile) == 76, "game profile layout");
+_Static_assert(sizeof(vmod_player_model) == 8, "player model layout");
+_Static_assert(sizeof(vmod_input_request) == 36, "input request layout");
+_Static_assert(sizeof(vmod_input_sample) == 60, "input sample layout");
+
+int abi_from_c(void) { return VMOD_ABI_VERSION; }

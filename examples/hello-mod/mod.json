@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "example.hello",
+  "name": "Hello Mod",
+  "version": "0.1.0",
+  "sdk": ">=0.1.0 <0.2.0",
+  "abi": 1,
+  "entry": {"windows-x86": "bin/mod.dll"},
+  "resources": "resources",
+  "settings": {
+    "show-button": {
+      "type": "bool",
+      "name": "Show greeting",
+      "description": "Show the greeting command in the Mods window.",
+      "default": true
+    }
+  }
+}

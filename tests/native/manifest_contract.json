@@ -1,0 +1,37 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "example.contract",
+    "name": "Manifest contract",
+    "version": "1.0.0",
+    "abi": 1,
+    "sdk": ">=0.1.0 <0.2.0",
+    "entry": {"windows-x86": "bin/mod.dll"},
+    "settings": {"enabled": {"type": "bool", "name": "Enabled", "default": true}}
+  },
+  "manifests": [
+    {"name": "current manifest", "patch": {}, "schema": true, "catalog": true},
+    {"name": "wildcard", "patch": {"sdk": "*"}, "schema": true, "catalog": true},
+    {"name": "padded compound range", "patch": {"sdk": "\t>=0.1.0\n<0.2.0 "}, "schema": true, "catalog": true},
+    {"name": "incompatible SDK", "patch": {"sdk": ">=99.0.0"}, "schema": true, "catalog": false},
+    {"name": "invalid operator", "patch": {"sdk": "~0.1.0"}, "schema": false, "catalog": false},
+    {"name": "missing separator", "patch": {"sdk": ">=0.1.0<0.2.0"}, "schema": false, "catalog": false},
+    {"name": "nine conditions", "patch": {"sdk": ">0.0.0 >0.0.0 >0.0.0 >0.0.0 >0.0.0 >0.0.0 >0.0.0 >0.0.0 >0.0.0"}, "schema": false, "catalog": false},
+    {"name": "invalid dependency range", "patch": {"dependencies": {"example.base": ">=1.0"}}, "schema": false, "catalog": false},
+    {"name": "parent segment", "patch": {"entry": {"windows-x86": "bin/../mod.dll"}}, "schema": false, "catalog": false},
+    {"name": "current segment", "patch": {"resources": "data/./textures"}, "schema": false, "catalog": false},
+    {"name": "missing subdirectory", "patch": {"entry": {"windows-x86": "mod.dll"}}, "schema": false, "catalog": false},
+    {"name": "reserved device path", "patch": {"entry": {"windows-x86": "bin/LpT9.dll"}}, "schema": false, "catalog": false},
+    {"name": "reserved device ID", "patch": {"id": "nul.mod"}, "schema": false, "catalog": false},
+    {"name": "trailing newline in path", "patch": {"resources": "data\n"}, "schema": false, "catalog": false},
+    {"name": "overlapped resources", "patch": {"resources": "bin"}, "schema": true, "catalog": false},
+    {"name": "bad default type", "patch": {"settings": {"enabled": {"type": "bool", "name": "Enabled", "default": 0}}}, "schema": false, "catalog": false},
+    {"name": "enum default outside options", "patch": {"settings": {"mode": {"type": "enum", "name": "Mode", "options": ["one"], "default": "two"}}}, "schema": true, "catalog": false},
+    {"name": "DLL missing from installation", "patch": {"entry": {"windows-x86": "bin/missing.DLL"}}, "schema": true, "catalog": true, "installed": false}
+  ],
+  "preferences": [
+    {"name": "valid current preference", "values": {"enabled": false}, "save": true, "resolved": "false"},
+    {"name": "obsolete saved type", "values": {"enabled": "disabled"}, "save": false, "resolved": "true"},
+    {"name": "removed preference", "values": {"old-enabled": false}, "save": false, "resolved": "true"}
+  ]
+}
